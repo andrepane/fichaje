@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#181a1b">
+
+  <title>Control de obra</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="brand-icon">◒</span>
+      <span>Control de obra</span>
+    </div>
+
+    <button id="logoutButton" class="header-button hidden">
+      Cerrar sesión
+    </button>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ACCESO DE TRABAJADORES -->
+    <section id="workerLoginView" class="view">
+      <div class="login-frame">
+        <form id="workerLoginForm" class="login-card">
+          <p class="eyebrow">REGISTRO DE JORNADA</p>
+          <h1>Identifícate para fichar</h1>
+
+          <label>
+            Nombre del trabajador
+
+            <input
+              id="workerName"
+              type="text"
+              autocomplete="name"
+              placeholder="Nombre y apellidos"
+              required
+            >
+          </label>
+
+          <label>
+            PIN de 4 dígitos
+
+            <input
+              id="workerPin"
+              type="password"
+              inputmode="numeric"
+              maxlength="4"
+              pattern="[0-9]{4}"
+              placeholder="••••"
+              required
+            >
+          </label>
+
+          <p id="workerLoginError" class="message error hidden"></p>
+
+          <button class="primary-button" type="submit">
+            Acceder
+            <span>→</span>
+          </button>
+        </form>
+      </div>
+
+      <button id="showAdminLoginButton" class="secondary-button">
+        Acceso responsables
+      </button>
+
+      <div class="system-status">
+        <strong>
+          <span class="status-light"></span>
+          Sistema operativo
+        </strong>
+
+        <span>Introduce tus datos para registrar la entrada o salida</span>
+      </div>
+    </section>
+
+    <!-- FICHAJE -->
+    <section id="workerView" class="worker-card view hidden">
+      <p class="eyebrow">FICHAJE PERSONAL</p>
+      <h1 id="workerGreeting"></h1>
+
+      <div id="workerStatus" class="worker-status">
+        <span id="workerStatusTitle"></span>
+        <strong id="workerStatusText"></strong>
+      </div>
+
+      <p id="punchMessage" class="message success hidden"></p>
+
+      <button id="punchButton" class="primary-button punch-button">
+        <span id="punchButtonText"></span>
+        <span>→</span>
+      </button>
+
+      <button id="changeWorkerButton" class="secondary-button">
+        Cambiar de trabajador
+      </button>
+    </section>
+
+    <!-- ACCESO DE RESPONSABLES -->
+    <section id="adminLoginView" class="view hidden">
+      <div class="login-frame">
+        <form id="adminLoginForm" class="login-card">
+          <p class="eyebrow">ACCESO PRIVADO</p>
+          <h1>Acceso responsables</h1>
+
+          <label>
+            Código de responsable
+
+            <input
+              id="adminCode"
+              type="password"
+              inputmode="numeric"
+              placeholder="Introduce el código"
+              required
+            >
+          </label>
+
+          <p id="adminLoginError" class="message error hidden"></p>
+
+          <button class="primary-button" type="submit">
+            Acceder
+            <span>→</span>
+          </button>
+        </form>
+      </div>
+
+      <button id="backToWorkerLoginButton" class="secondary-button">
+        Volver al fichaje
+      </button>
+    </section>
+
+    <!-- PANEL DE ADMINISTRACIÓN -->
+    <section id="adminView" class="admin-view view hidden">
+      <div class="admin-title">
+        <div>
+          <p class="eyebrow">PANEL DE RESPONSABLES</p>
+          <h1>Resumen de jornada</h1>
+          <p id="currentDate"></p>
+        </div>
+
+        <div class="live-card">
+          <strong id="workingNow">0</strong>
+          <span>trabajando ahora</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article>
+          <span>Trabajadores activos</span>
+          <strong id="activeWorkersCount">0</strong>
+        </article>
+
+        <article>
+          <span>Fichajes registrados</span>
+          <strong id="punchesCount">0</strong>
+        </article>
+
+        <article>
+          <span>Horas de hoy</span>
+          <strong id="todayHours">0 h 0 min</strong>
+        </article>
+      </div>
+
+      <div class="admin-grid">
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Trabajadores</h2>
+            <span id="workersTotal"></span>
+          </div>
+
+          <div id="workersList" class="list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Últimos fichajes</h2>
+            <span>Actividad reciente</span>
+          </div>
+
+          <div id="punchesList" class="list"></div>
+        </section>
+      </div>
+
+      <section class="panel add-worker-panel">
+        <div>
+          <h2>Añadir trabajador</h2>
+          <p>Crea su acceso con un PIN de cuatro dígitos.</p>
+        </div>
+
+        <form id="addWorkerForm">
+          <input
+            id="newWorkerName"
+            type="text"
+            placeholder="Nombre y apellidos"
+            required
+          >
+
+          <input
+            id="newWorkerPin"
+            type="password"
+            inputmode="numeric"
+            maxlength="4"
+            pattern="[0-9]{4}"
+            placeholder="PIN"
+            required
+          >
+
+          <button type="submit">Añadir</button>
+        </form>
+
+        <p id="addWorkerMessage" class="message hidden"></p>
+      </section>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
